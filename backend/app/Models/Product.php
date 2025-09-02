@@ -44,7 +44,7 @@ class Product extends Model
 
     public function getWarehouseProductStock(): int
     {
-        return $this->warehouses()-sum('stock');
+        return $this->warehouses()->sum('stock');
     }
 
     public function getMerchanProductStock(): int
