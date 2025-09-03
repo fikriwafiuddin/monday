@@ -8,7 +8,7 @@ use App\Models\Warehouse;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class MerchantProducy extends Model
+class MerchantProduct extends Model
 {
     use SoftDeletes;
 
