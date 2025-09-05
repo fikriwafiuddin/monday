@@ -55,7 +55,7 @@ class TransactionRepository
         }
     }
 
-    public function getTransactionByMerchant(int $merchantId)
+    public function getTransactionsByMerchant(int $merchantId)
     {
         return Transaction::where('merchant_id', $merchantId)
             ->select(['*'])
