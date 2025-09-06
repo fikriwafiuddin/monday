@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use Illuminate\Http\UploadedFile;
 use App\Repositories\CategoryRepository;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
 class CategoryService {
@@ -27,7 +27,7 @@ class CategoryService {
     public function create(array $data)
     {
         if(isset($data['photo']) && $data['photo'] instanceof UploadedFile) {
-            $data['photo'] = $this->uploadPhoto($data['photo']);
+            $data['photo'] = $this->upLoadPhoto($data['photo']);
         }
 
         return $this->categoryRepository->create($data);
