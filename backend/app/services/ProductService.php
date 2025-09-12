@@ -64,7 +64,7 @@ class ProductService
 
     public function uploadPhoto(UploadedFile $photo)
     {
-        return $photo->store('product', 'public');
+        return $photo->store('products', 'public');
     }
 
     private function deletePhoto(string $photoPath)

@@ -63,13 +63,13 @@ class CategoryService {
 
     private function upLoadPhoto(UploadedFile $photo)
     {
-        return $photo->store('cateogories', 'public');
+        return $photo->store('categories', 'public');
     }
 
     private function deletePhoto(string $photoPath)
     {
-        $relativePath = 'cateogries/' . basename($photoPath);
-        if (Storage::disk('public')->exists(($relativePath))) {
+        $relativePath = 'categories/' . basename($photoPath);
+        if (Storage::disk('public')->exists($relativePath)) {
             Storage::disk('public')->delete($relativePath);
         }
     }

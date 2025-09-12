@@ -20,7 +20,7 @@ class Category extends Model
 
     public function getPhotoAttribute($value)
     {
-        if($value) {
+        if(!$value) {
             return null;
         }
 
