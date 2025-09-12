@@ -37,7 +37,7 @@ class WarehouseController extends Controller
         }
     }
 
-    public function store(WarehouseRequest $request, int $id)
+    public function store(WarehouseRequest $request)
     {
             $warehouse = $this->warehouseService->create($request->validated());
             return response()->json(new WarehouseResource($warehouse), 201);

@@ -8,7 +8,7 @@ class WarehouseRepository
 {
     public function getAll(array $fields)
     {
-        return Warehouse::select($fields)->with('product')->latest()->paginate(10);
+        return Warehouse::select($fields)->with('products')->latest()->paginate(10);
     }
 
     public function getById(int $id, array $fields)
