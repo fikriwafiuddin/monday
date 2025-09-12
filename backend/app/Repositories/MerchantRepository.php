@@ -30,7 +30,7 @@ class MerchantRepository
     public function delete(int $id): void
     {
         $merchant = Merchant::findOrFail($id);
-        $merchant->delelte();
+        $merchant->delete();
     }
 
     public function getByKeeperId(int $keeperId, array $fields = ['*'])

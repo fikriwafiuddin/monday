@@ -52,7 +52,7 @@ class User extends Authenticatable
         ];
     }
 
-    public function getPhotoAttributes($value)
+    public function getPhotoAttribute($value)
     {
         if(!$value) {
             return null;

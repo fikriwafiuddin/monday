@@ -13,14 +13,16 @@ class Merchant extends Model
 {
     use SoftDeletes;
 
+    protected $fillable = ['name', 'phone', 'photo', 'keeper_id', 'address'];
+
     public function keeper()
     {
-        return $this->belonsTo(User::class, 'keeper_id');
+        return $this->belongsTo(User::class, 'keeper_id');
     }
 
     public function products()
     {
-        return $this->belongsTo(Product::class, 'merchant_products')
+        return $this->belongsToMany(Product::class, 'merchant_products')
                     ->withPivot('stock')
                     ->withPivot('warehouse_id')
                     ->withTimeStamps();

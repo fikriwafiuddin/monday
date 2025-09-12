@@ -49,7 +49,7 @@ class MerchantController extends Controller
         try {
             $this->merchantService->delete($id);
             return response()->json([
-                'message' => 'merchant not found'
+                'message' => 'merchant deleted successfully'
             ]);
         } catch (ModelNotFoundException) {
             return response()->json([

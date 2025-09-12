@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->text('address');
-            $table->string('photo')->unique();
+            $table->string('photo');
+            $table->string('phone')->unique();
             $table->foreignId('keeper_id')->constrained('users')->onDelete('cascade');
             $table->softDeletes();
             $table->timestamps();
