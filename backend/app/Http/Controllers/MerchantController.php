@@ -58,9 +58,15 @@ class MerchantController extends Controller
         }
     }
 
-    public function getMyMerchanProfile()
+    public function getMyMerchantProfile()
     {
         $userId = Auth::id();
+
+        if (!$userId) {
+            return response()->json([
+                'message' => "Unauthorized"
+            ], 401);
+        }
 
         try {
             $merchant = $this->merchantService->getByKeeperId($userId);

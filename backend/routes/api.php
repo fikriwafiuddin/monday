@@ -4,6 +4,10 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MerchantController;
 use App\Http\Controllers\MerchantProducyController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\UserRoleController;
 use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\WarehouseProductController;
 use Illuminate\Http\Request;
@@ -12,6 +16,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+Route::apiResource('users', UserController::class);
+Route::apiResource('roles', RoleController::class);
+
+Route::post('users/roles', [UserRoleController::class, 'assignRole']);
 
 Route::apiResource('categories', CategoryController::class);
 Route::apiResource('products', ProductController::class);
@@ -26,3 +35,6 @@ Route::put('warehouses/{warehouses}/products/{product}', [WarehouseProductContro
 Route::post('merchants/{merchant}/products', [MerchantProducyController::class, 'store']);
 Route::put('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'update']);
 Route::delete('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'destroy']);
+
+Route::get('my-merchant', [MerchantController::class, 'getMyMerchantProfile']);
+Route::get('my-merchant/transactions', [TransactionController::class, 'getTransactionsByMerchant']);
