@@ -121,10 +121,10 @@ class MerchantProductService
                 );
             }
 
-            return $this->warehouseProductRepository->updateStock(
-                $warehouseId,
+            return $this->merchantProductRepository->updateStock(
+                $merchantId,
                 $productId,
-                $warehouseProduct->stock + $diff
+                $newStock
             );
         });
     }
@@ -147,6 +147,6 @@ class MerchantProductService
             ]);
         }
 
-        $merchant->product->detach($productId);
+        $merchant->products()->detach($productId);
     }
 }

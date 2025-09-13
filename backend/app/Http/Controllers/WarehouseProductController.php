@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\WarehouseProductRequest;
 use App\Http\Requests\WarehouseProductUpdateRequest;
 use App\Services\WarehouseService;
 use Illuminate\Http\JsonResponse;
@@ -16,17 +17,12 @@ class WarehouseProductController extends Controller
         $this->warehouseService = $warehouseService;
     }
 
-    public function attach(Request $request, int $warehouseId): JsonResponse
+    public function attach(WarehouseProductRequest $request, int $warehouseId): JsonResponse
     {
-        $request->validate(([
-            'product_id' => 'required|exists:product.id',
-            'stock' => 'required|integer|min:3'
-        ]));
-
         $this->warehouseService->attachProduct(
             $warehouseId,
-            $request->input('product_id'),
-            $request->input('stock')
+            $request->validated()['product_id'],
+            $request->validated()['stock']
         );
 
         return response()->json(['message' => 'Product attached successfully']);

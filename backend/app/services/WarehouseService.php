@@ -72,7 +72,7 @@ class WarehouseService
     public function detachProduct(int $warehouseId, int $productId)
     {
         $warehouse = $this->warehouseRepository->getById($warehouseId, ['id']);
-        $warehouse->product()->detach($productId);
+        $warehouse->products()->detach($productId);
     }
 
     public function updateProductStock(int $warehouseId, int $productId, int $stock)

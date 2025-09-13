@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MerchantController;
+use App\Http\Controllers\MerchantProducyController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\WarehouseProductController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -16,3 +18,11 @@ Route::apiResource('products', ProductController::class);
 
 Route::apiResource('warehouses', WarehouseController::class);
 Route::apiResource('merchants', MerchantController::class);
+
+Route::post('warehouses/{warehouses}/products', [WarehouseProductController::class, 'attach']);
+Route::delete('warehouses/{warehouses}/products/{product}', [WarehouseProductController::class, 'detach']);
+Route::put('warehouses/{warehouses}/products/{product}', [WarehouseProductController::class, 'update']);
+
+Route::post('merchants/{merchant}/products', [MerchantProducyController::class, 'store']);
+Route::put('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'update']);
+Route::delete('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'destroy']);

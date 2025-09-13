@@ -22,7 +22,7 @@ class MerchantProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'product_id' => ['required', 'exist:products,id'],
+            'product_id' => ['required', 'exists:products,id'],
             'warehouse_id' => ['required', 'exists:warehouses,id'],
             'stock' => 'required|integer|min:1'
         ];
