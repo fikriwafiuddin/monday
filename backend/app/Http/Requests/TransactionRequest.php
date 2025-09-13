@@ -26,7 +26,7 @@ class TransactionRequest extends FormRequest
             'phone' => 'required|string|max:20',
             'merchant_id' => 'required|exists:merchants,id',
             'products' => 'required|array|min:1',
-            'products.product_id' => 'required|exists:product,id',
+            'products.*.product_id' => 'required|exists:products,id',
             'products.*.quantity' => 'required|integer|min:1'
         ];
     }

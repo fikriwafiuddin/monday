@@ -55,7 +55,7 @@ class TransactionService
 
     public function createTransaction(array $data) {
         return DB::transaction(function () use ($data) {
-            $merchant = $this->merchantRepository->getById($data['merchant_jd'], ['id', 'keeper_id']);
+            $merchant = $this->merchantRepository->getById($data['merchant_id'], ['id', 'keeper_id']);
 
             if (!$merchant) {
                 throw ValidationException::withMessages([
@@ -65,7 +65,7 @@ class TransactionService
 
             if (Auth::id() !== $merchant->keeper_id) {
                 throw ValidationException::withMessages([
-                    'authorization' => ['Unauthorized You can only process transactions for your assigned merchant.']
+                    'authorization' => ['Unauthorized: You can only process transactions for your assigned merchant.']
                 ]);
             }
 
@@ -123,7 +123,7 @@ class TransactionService
                     'grand_total' => $grandTotal
                 ]);
 
-                $this->transactionRepository->createTransactionProducts($transaction->id, $product);
+                $this->transactionRepository->createTransactionProducts($transaction->id, $products);
 
                 return $transaction->fresh();
             }

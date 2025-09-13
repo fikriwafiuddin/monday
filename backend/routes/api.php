@@ -35,6 +35,8 @@ Route::put('warehouses/{warehouses}/products/{product}', [WarehouseProductContro
 Route::post('merchants/{merchant}/products', [MerchantProducyController::class, 'store']);
 Route::put('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'update']);
 Route::delete('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'destroy']);
+Route::post('transactions', [TransactionController::class, 'store']);
+Route::get('transactions/{transaction}', [TransactionController::class, 'show']);
 
 Route::get('my-merchant', [MerchantController::class, 'getMyMerchantProfile']);
 Route::get('my-merchant/transactions', [TransactionController::class, 'getTransactionsByMerchant']);
