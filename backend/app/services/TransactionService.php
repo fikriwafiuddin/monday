@@ -75,7 +75,7 @@ class TransactionService
             foreach ($data['products'] as $productData) {
                 $merchantProduct = $this->merchantProductRepository->getByMerchantAndProduct(
                     $data['merchant_id'],
-                    $productData['product_data']
+                    $productData['product_id']
                 );
 
                 if (!$merchantProduct || $merchantProduct->stock < $productData['quantity']) {

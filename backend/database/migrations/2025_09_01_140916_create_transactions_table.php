@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('phone')->index();
             $table->unsignedInteger('sub_total');
             $table->unsignedInteger('tax_total');
+            $table->unsignedInteger('grand_total');
             $table->foreignId('merchant_id')->constrained()->onDelete('cascade');
             $table->softDeletes();
             $table->timestamps();
