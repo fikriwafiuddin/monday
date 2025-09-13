@@ -23,7 +23,7 @@ class CategoryController extends Controller
 
         $categories = $this->categoryService->getAll($fields ?: ['*']);
 
-        return response()->json($categories);
+        return response()->json(CategoryResource::collection($categories));
     }
 
     public function show(int $id)
