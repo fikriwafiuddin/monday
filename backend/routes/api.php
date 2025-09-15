@@ -42,6 +42,8 @@ Route::middleware(['auth:sanctum', 'role:manager'])->group(function () {
     Route::post('merchants/{merchant}/products', [MerchantProducyController::class, 'store']);
     Route::put('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'update']);
     Route::delete('merchants/{merchant}/products/{product}', [MerchantProducyController::class, 'destroy']);
+
+    Route::apiResource('transactions', TransactionController::class);
 });
 
 Route::middleware(['auth:sanctum', 'role:manager|keeper'])->group(function () {

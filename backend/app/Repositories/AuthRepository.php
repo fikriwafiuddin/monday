@@ -33,7 +33,7 @@ class AuthRepository
             ], 404);
         }
 
-        request()->session()->generate();
+        request()->session()->regenerate();
 
         $user = Auth::user();
 

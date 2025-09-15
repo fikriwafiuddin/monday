@@ -10,7 +10,7 @@ class TransactionRepository
     public function getAll(array $fields)
     {
         return Transaction::select($fields)
-        ->with(['transactionProducts.product', 'merchant.keeper'])
+        ->with(['transactionProducts.product.category', 'merchant.keeper'])
         ->latest()
         ->paginate(10);
     }
@@ -59,8 +59,8 @@ class TransactionRepository
     {
         return Transaction::where('merchant_id', $merchantId)
             ->select(['*'])
-            ->with(['merchant', 'transactionProducts.product'])
+            ->with(['merchant', 'transactionProducts.product.category',])
             ->latest()
-            ->get();
+            ->paginate(10);
     }
 }
